@@ -785,9 +785,10 @@
                   "pm.test(\"Request is rejected (4xx/5xx, no booking created)\", function () {",
                   "  pm.expect(pm.response.code).to.be.at.least(400);",
                   "});",
-                  "pm.test(\"Error code is one of 400, 422 or 500\", function () {",
-                  "  // Observation for the report: this practice API tends to answer 500 (a 400 would be better) for invalid input.",
-                  "  pm.expect(pm.response.code).to.be.oneOf([400, 422, 500]);",
+                  "pm.test(\"KNOWN BUG: API returns 500, it should return 400\", function () {",
+                  "  // Missing fields are a client mistake, so the correct answer is 400. The API returns 500 instead.",
+                  "  // If this test fails, the API behaviour changed. If it now returns 400, change 500 to 400 and rename the test.",
+                  "  pm.expect(pm.response.code).to.eql(500);",
                   "});"
                 ]
               }

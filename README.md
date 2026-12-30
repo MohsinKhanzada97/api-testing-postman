@@ -38,7 +38,7 @@ npm test            # HTML report is saved to reports/report.html
 
 ## Observations about the API (known behaviour, confirm on your own run)
 - `/ping` and `DELETE /booking/{id}` return **201** instead of the more usual 200/204.
-- Invalid input on `POST /booking` tends to return **500** instead of a 400-level validation error.
+- `POST /booking` with missing required fields returns **500** instead of **400** (seen on my run, 30 Dec 2026). The test is labelled `KNOWN BUG` and will fail if this behaviour changes.
 - Wrong credentials on `/auth` return **200** with `{"reason": "Bad credentials"}` instead of 401.
 
 If your run confirms them, they are the kind of "API design" findings a tester reports as improvement suggestions.
